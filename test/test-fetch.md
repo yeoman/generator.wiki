@@ -17,22 +17,15 @@ this.dummy.install('backbone', function(err) {
 
 <a name="yeomangeneratorsbase-generatortarballtarball-destination-cb"></a>
 ## generator.tarball(tarball, destination, cb)
-should allow the fecthing / untar of a given tarball, at the given location.
-
-```js
-this.dummy.tarball('https://github.com/yeoman/yeoman.io/tarball/gh-pages', './yeoman.io/', function(err) {
-  if(err) return done(err);
-  fs.stat('./yeoman.io/index.html', done);
-});
-```
-
 <a name="yeomangeneratorsbase-generatorfetchurl-destination-cb"></a>
 ## generator.fetch(url, destination, cb)
 should allow the fething of a single file.
 
 ```js
-this.dummy.fetch('https://raw.github.com/yeoman/generators/master/README.md', './some/path/README.md', function(err) {
-  if(err) return done(err);
+this.dummy.fetch('https://raw.github.com/yeoman/generators/master/README.md', './some/path/README.md', function (err) {
+  if (err) {
+    return done(err);
+  }
   fs.stat('./some/path/README.md', done);
 });
 ```
@@ -54,11 +47,15 @@ fs.stat(path.join(this.homedir, '.yeoman/cache/yeoman/generators/master'), done)
 should invoke `cb` with a remote object to interract with the downloaded package.
 
 ```js
-this.dummy.remote('yeoman', 'generators', function(err, remote) {
-  if(err) return done(err);
-  ['copy', 'template', 'directory'].forEach(function(method) {
+this.dummy.remote('yeoman', 'generators', function (err, remote) {
+  if (err) {
+    return done(err);
+  }
+
+  ['copy', 'template', 'directory'].forEach(function (method) {
     assert.equal(typeof remote[method], 'function');
   });
+
   done();
 });
 ```

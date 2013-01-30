@@ -1,3 +1,7 @@
+### formatter
+
+borrowed to https://github.com/mikeal/logref/blob/master/main.js#L6-15
+
 ### log
 
 `this.log` is a [logref](https://github.com/mikeal/logref)

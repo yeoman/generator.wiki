@@ -1,4 +1,4 @@
-### file
+### file#expand
 
 Performs a glob search with the provided `pattern` and optional Hash of
 `options`. Options can be any option supported by
@@ -6,8 +6,6 @@ Performs a glob search with the provided `pattern` and optional Hash of
 
 - pattern  - Glob String pattern to look for
 - options  - Hash of options matching glob's option.
-
-### file#expand
 
 Returns an Array of filenames matching the pattern
 

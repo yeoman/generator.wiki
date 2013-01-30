@@ -61,6 +61,12 @@ should allow absolute path, and prevent the relative paths join.
 fs.stat('write/to/bar.js', done);
 ```
 
+should allow to copy without using the templating (conficting with lodash/underscore).
+
+```js
+fs.stat('write/to/lodash.js', done);
+```
+
 <a name="yeomangeneratorsbase-generatorreadfilepath-encoding"></a>
 ## generator.read(filepath, encoding)
 should read files relative to the "sourceRoot" value.
@@ -83,8 +89,10 @@ should write the specified files relative to the "destinationRoot" value.
 
 ```js
 var body = this.body;
-fs.readFile('write/to/foobar.js', 'utf8', function(err, actual) {
-  if(err) return done(err);
+fs.readFile('write/to/foobar.js', 'utf8', function (err, actual) {
+  if (err) {
+    return done(err);
+  }
   assert.ok(actual, body);
   done();
 });
@@ -124,8 +132,10 @@ assert.equal(body, 'var fooooooo = \'fooooooo\';\n');
 should copy and process source files to destination.
 
 ```js
-fs.stat('directory/foo-template.js', function(err) {
-  if(err) return done(err);
+fs.stat('directory/foo-template.js', function (err) {
+  if (err) {
+    return done(err);
+  }
   fs.stat('directory/foo.js', done);
 });
 ```
@@ -133,8 +143,10 @@ fs.stat('directory/foo-template.js', function(err) {
 should defaults the destination to the source filepath value, relative to "destinationRoot" value.
 
 ```js
-fs.stat('foo-template.js', function(err) {
-  if(err) return done(err);
+fs.stat('foo-template.js', function (err) {
+  if (err) {
+    return done(err);
+  }
   fs.stat('foo.js', done);
 });
 ```

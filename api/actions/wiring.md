@@ -1,8 +1,3 @@
-### wiring
-
-Exposes convenience methods for wiring up markup with scripts,
-stylesheets and other types of dependencies.
-
 ### wiring#domUpdate
 
 Update a file containing HTML markup with new content, either

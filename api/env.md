@@ -1,18 +1,3 @@
-### Environment
-
-`Environment` object is responsible of handling the lifecyle and bootstrap
-of generators in a specific environment (your app).
-
-It provides high-level API to create and run generators, as well as further
-tuning where and how a generator is resolved.
-
-An environment is created using a list of `arguments` and a Hash of
-`options`. Usually, this is the list of arguments you get back from your CLI
-options parser.
-
-- `args` - A String or Array of arguments to init the env with.
-- `opts` - A Hash of options to init the env with.
-
 ### Environment#error
 
 Error handler taking `err` instance of Error.
@@ -26,7 +11,7 @@ Returns the environment instance.
 
 Configures the `engine` to use for this environment.
 
-- `engine`  - String matching an available engine, or a Function taking `src`
+- engine  - String matching an available engine, or a Function taking `src`
              and `data` as argument and returning the rendered template.
 
 Returns the environment.
@@ -35,7 +20,7 @@ Returns the environment.
 
 Appends a `filepath` to the list of loadpaths.
 
-- `filepath` - Absolute or relative (to current working dir) path to add.
+- filepath - Absolute or relative (to current working dir) path to add.
 
 Returns the environment.
 
@@ -45,7 +30,7 @@ Appends a new `filepath` to the list of lookups path. This should be a
 relative filepath, like `support/scaffold`. Environments are created with
 `lib/generators` as a lookup path by default.
 
-- `filepath` - Relative path to append to the list of lookup paths.
+- filepath - Relative path to append to the list of lookup paths.
 
 Returns the environment.
 
@@ -54,7 +39,7 @@ Returns the environment.
 Outputs the general help and usage. Optionnaly, if generators have been
 registered, the list of available generators is also displayed.
 
-- `name` - String name of the binary name to output (defaults: init)
+- name - String name of the binary name to output (defaults: init)
 
 Returns the help output.
 
@@ -75,11 +60,11 @@ executed within the context of a `new Generators.Base`.
 `register()` can also take Strings, in which case it is considered a
 filepath to `require()`
 
-- `name`         - A string or Function. If it's a string, then it is considered to be
+- name         - A string or Function. If it's a string, then it is considered to be
                   a package to require. If it's a function, then the generator is
                   registered directly.
 
-- `namespace`    - An optional String namespace to register this generator with
+- namespace    - An optional String namespace to register this generator with
 
 Returns the environment.
 
@@ -95,7 +80,7 @@ is found. eg. if an `angular:common` namespace is registered, and we try to
 get `angular:common:all` then we get `angular:common` as a fallback (unless
 an `angular:common:all` generator is registered)
 
-- `namespace` - A String matching the namespace of the generator.
+- namespace - A String matching the namespace of the generator.
 
 Returns the generator (constructor or raw function) or undefined.
 
@@ -105,10 +90,10 @@ Create is the Generator factory. It takes a namespace to lookup and optional
 hash of options, that lets you define `arguments` and `options` to
 instantiate the generator with.
 
-- `namespace`    - A string matching the namespace to lookup.
-- `options`      - An optional hash object with:
-    - `arguments` - The list of arguments (usually CLI args)
-    - `options`   - Hash of options (usually CLI options)
+- namespace    - A string matching the namespace to lookup.
+- options      - An optional hash object with:
+    - arguments - The list of arguments (usually CLI args)
+    - options   - Hash of options (usually CLI options)
 
 An error is raised on invalid namespace.
 
@@ -119,9 +104,9 @@ Returns the generator instance.
 Tries to locate and run a specific generator. The lookup is done depending
 on the provided arguments, options and the list of registered generators.
 
-- `arguments` - A space-separated String or Array of arguments.
-- `options`   - (optional) An Hash object of options.
-- `done`      - (optional) A Function to call on completion, eg. when the generator and
+- arguments - A space-separated String or Array of arguments.
+- options   - (optional) An Hash object of options.
+- done      - (optional) A Function to call on completion, eg. when the generator and
                all its hooks are done.
 
 When the environment was unable to resolve a generator, an error is raised.
@@ -143,8 +128,8 @@ expanded to `angular/*/index.js`.
 
 The default alias `generator-$1` lookup is added automatically.
 
-- `namespaces` - A single namespace or an Array of namespaces to look for.
-- `basedir`    - The base directory to work from (defaults: cwd)
+- namespaces - A single namespace or an Array of namespaces to look for.
+- basedir    - The base directory to work from (defaults: cwd)
 
 Examples
 
@@ -173,10 +158,10 @@ If multiple alias are defined, then the replacement is recursive, replacing
 each alias in reverse order.
 
 An alias can be a single String or a Regular Expression. The finding is done
-based on `.match()`.
+based on .match().
 
-- `match` - A String or RegExp for pattern match
-- `value` - The String replacement value
+- match - A String or RegExp for pattern match
+- value - The String replacement value
 
 Examples
 
@@ -241,20 +226,20 @@ Returns the environment
 Walk up the filesystem looking for a `node_modules` folder, and add it if
 found to the load path.
 
-- `filename`   - The base filename to look for when walking up the file
+- filename   - The base filename to look for when walking up the file
                 system. Defaults to `node_modules`.
-- `basedir`    - The base directory to look for when walking up the file
+- basedir    - The base directory to look for when walking up the file
                 system. Defaults to `process.cwd()`
 
 ### Environment#remote
 
-Install an npm package locally, expanding github (like `user/repo`) pattern to
+Install an npm package locally, expanding github like user/repo pattern to
 the remote tarball for master.
 
-It takes care of potential remote packages (or local on the current file
+It is taking care of potential remote packages (or local on the current file
 system) by delegating the groundwork of getting the package to npm.
 
-- `name` - The remote name to fetch from, that is simply passed to `npm install`
+- name - The remote name to fetch from, that is simply passed to `npm install`
 
 Returns the environment.
 

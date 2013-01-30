@@ -41,8 +41,10 @@ assert.ok(this.dummy._running);
 should go through all registered hooks, and invoke them in series.
 
 ```js
-this.dummy.runHooks(function(err) {
-  if(err) return err;
+this.dummy.runHooks(function (err) {
+  if (err) {
+    return err;
+  }
   fs.stat('app/scripts/models/application-model.js', done);
 });
 ```
@@ -103,8 +105,8 @@ should emit errors if called when running.
 ```js
 try {
   this.dummy.hookFor('maoow');
-} catch(e) {
-  assert.equal(e.message, 'hookFor must be used within the constructor only');
+} catch (err) {
+  assert.equal(err.message, 'hookFor must be used within the constructor only');
 }
 ```
 

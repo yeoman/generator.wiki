@@ -3,7 +3,7 @@
      - [conflicter#resolve(cb)](#conflicter-conflicterresolvecb)
      - [conflicter#collision(filepath, content, cb)](#conflicter-conflictercollisionfilepath-content-cb)
 <a name=""></a>
-
+ 
 <a name="conflicter"></a>
 # conflicter
 is an event emitter.
@@ -59,30 +59,3 @@ conflicter.resolve(done);
 
 <a name="conflicter-conflictercollisionfilepath-content-cb"></a>
 ## conflicter#collision(filepath, content, cb)
-identical status.
-
-```js
-conflicter.collision(__filename, me, function(err, status) {
-  assert.equal(status, 'identical');
-  done();
-});
-```
-
-create status.
-
-```js
-conflicter.collision('foo.js', '', function(err, status) {
-  assert.equal(status, 'create');
-  done();
-});
-```
-
-conflict status.
-
-```js
-conflicter.collision(__filename, '', function(err, status) {
-  assert.equal(status, 'force');
-  done();
-});
-```
-

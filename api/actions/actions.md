@@ -24,7 +24,8 @@ Returns the destinatio root value.
 ### actions#copy
 
 Make some of the file API aware of our source / destination root paths.
-copy, template, write and alike consider:
+copy, template (only when could be applied/required by legacy code),
+write and alike consider:
 
 - the source path to be relative to generator's `templates/` directory.
 - the destination path to be relative to application Gruntfile's directory
@@ -99,10 +100,6 @@ Copies recursively the files from source directory to root directory.
 - destination  - Filepath to copy to (relative to destinationRoot)
 
 Returns the generator instance
-
-### next
-
-get the path relative to the template root, and copy to the relative destination
 
 ### actions#remote
 

@@ -1,13 +1,3 @@
-### Base
-
-The `Base` object provides the common API shared by all generators,
-defining options, arguments, hooks, file / prompt / log API etc.
-
-Evevy Generator should extend from this object.
-
-- args - A String or Array of arguments to init the generator with.
-- opts - A Hash of options to init the generator with.
-
 ### Base#option
 
 Adds an option to the set of generator expected options, only used to
@@ -181,12 +171,17 @@ Returns the generator instance.
 
 Receives a list of `paths`, and an Hash of `options` to install through bower
 
-- paths     - A String or an Array of package name to install
-- options   - The Hash of options to invoke bower.commands.install with. See `bower help install`.
+- paths     - A String or an Array of package name to install. Empty string for `bower install`
+- options   - [optional] The Hash of options to invoke bower.commands.install with. See `bower help install`.
+- callback   - [optional]
 
 Returns the generator instance.
 
-**The log API is a bit different, and accesible through the  property. Intead of the usual mixin**
+**The log API is a bit different, and accesible through the `this.log` property. Intead of the usual mixin**
+### formatter
+
+borrowed to https://github.com/mikeal/logref/blob/master/main.js#L6-15
+
 ### log
 
 `this.log` is a [logref](https://github.com/mikeal/logref)
@@ -288,7 +283,8 @@ Returns the destinatio root value.
 ### actions#copy
 
 Make some of the file API aware of our source / destination root paths.
-copy, template, write and alike consider:
+copy, template (only when could be applied/required by legacy code),
+write and alike consider:
 
 - the source path to be relative to generator's `templates/` directory.
 - the destination path to be relative to application Gruntfile's directory
@@ -364,10 +360,6 @@ Copies recursively the files from source directory to root directory.
 
 Returns the generator instance
 
-### next
-
-get the path relative to the template root, and copy to the relative destination
-
 ### actions#remote
 
 Remotely fetch a package on github, store this into a _cache folder, and
@@ -394,7 +386,7 @@ same as `.template(source, destination, data)`
 
 same as `.template(source, destination)`
 
-### file
+### file#expand
 
 Performs a glob search with the provided `pattern` and optional Hash of
 `options`. Options can be any option supported by
@@ -402,8 +394,6 @@ Performs a glob search with the provided `pattern` and optional Hash of
 
 - pattern  - Glob String pattern to look for
 - options  - Hash of options matching glob's option.
-
-### file#expand
 
 Returns an Array of filenames matching the pattern
 
@@ -453,20 +443,9 @@ heavily based on npm's util/untar.js file
 re-expose the request with proxy defaults, so that we can
 reuse this instance of request.
 
-### _
+### module#_
 
-Mix in non-conflicting functions to Underscore namespace and
-Generators.
-
-Examples
-
-    this._.humanize('stuff-dash')
-    this._.classify('hello-model');
-
-### wiring
-
-Exposes convenience methods for wiring up markup with scripts,
-stylesheets and other types of dependencies.
+and expose that
 
 ### wiring#domUpdate
 

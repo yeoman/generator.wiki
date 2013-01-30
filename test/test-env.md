@@ -1,3 +1,4 @@
+Executing generator with undefined undefined
 # test-env
    - [Environment](#environment)
      - [Environment](#environment-environment)
@@ -5,7 +6,7 @@
      - [Events](#environment-events)
      - [Underscore String](#environment-underscore-string)
 <a name=""></a>
-
+ 
 <a name="environment"></a>
 # Environment
 <a name="environment-environment"></a>
@@ -156,7 +157,6 @@ invokes using the run() method, from specific generator.
 
 ```js
 var env = generators().register('../fixtures/mocha-generator', 'fixtures:mocha-generator');
-
 var mocha = env.create('fixtures:mocha-generator');
 mocha.run(done);
 ```
@@ -184,14 +184,10 @@ try {
 properly compiles and renders template.
 
 ```js
-var generator = new Base([], {
-  env: generators(),
-  resolved: __filename
-});
 var filename = 'boyah.js';
 
-generator.template(path.join(__dirname, 'fixtures/template.jst'), filename, { foo: 'hey' });
-generator.conflicter.resolve(function(err) {
+this.generator.template(path.join(__dirname, 'fixtures/template.jst'), filename, { foo: 'hey' });
+this.generator.conflicter.resolve(function(err) {
   if(err) {
     return done(err);
   }
@@ -199,6 +195,14 @@ generator.conflicter.resolve(function(err) {
   assert.equal(fs.readFileSync(filename, 'utf8'), "var hey = 'hey';\n");
   done();
 });
+```
+
+lets you use %% and escape opening tags with underscore engine.
+
+```js
+var tpl = 'prefix/<%%= yeoman.app %>/foo/bar';
+assert.equal(this.generator.engine(tpl), 'prefix/<%= yeoman.app %>/foo/bar');
+assert.equal(this.generator.engine('<%% if(true) { %>'), '<% if(true) { %>');
 ```
 
 <a name="environment-events"></a>
@@ -213,10 +217,10 @@ var angular = new this.Generator([], {
 
 var lifecycle = ['start', 'createSomething', 'createSomethingElse', 'end'];
 
-function assertEvent(ev) {
+function assertEvent(e) {
   return function() {
-    assert.equal(ev, lifecycle.shift());
-    if(ev === 'end') {
+    assert.equal(e, lifecycle.shift());
+    if (e === 'end') {
       done();
     }
   };
@@ -253,9 +257,9 @@ var lifecycle = [
 ];
 
 function assertEvent(ev) {
-  return function() {
+  return function () {
     assert.equal(ev, lifecycle.shift());
-    if(!lifecycle.length) {
+    if (!lifecycle.length) {
       done();
     }
   };
@@ -292,8 +296,10 @@ has the whole Underscore String API available as prorotype mehtod.
 ```js
 var str = require('underscore.string').exports();
 
-Object.keys(str).forEach(function(prop) {
-  if(typeof str[prop] !== 'function') return;
+Object.keys(str).forEach(function (prop) {
+  if (typeof str[prop] !== 'function') {
+    return;
+  }
   assert.equal(typeof this.dummy._[prop], 'function');
 }, this);
 ```
