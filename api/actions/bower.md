@@ -1,3 +1,7 @@
+### optsToArgs
+
+Convert an object to an array of CLI arguments
+
 ### bower#install
 
 Receives a list of `paths`, and an Hash of `options` to install through bower

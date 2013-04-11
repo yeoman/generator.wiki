@@ -27,8 +27,8 @@ Make some of the file API aware of our source / destination root paths.
 copy, template (only when could be applied/required by legacy code),
 write and alike consider:
 
-- the source path to be relative to generator's `templates/` directory.
-- the destination path to be relative to application Gruntfile's directory
+- source      - the source path to be relative to generator's `templates/` directory.
+- destination - the destination path to be relative to application Gruntfile's directory
 (most likely cwd)
 
 ### actions#read
@@ -98,7 +98,6 @@ Copies recursively the files from source directory to root directory.
 
 - source       - Filepath of the directory to read from (relative to sourceRoot)
 - destination  - Filepath to copy to (relative to destinationRoot)
-
 Returns the generator instance
 
 ### actions#remote
@@ -126,4 +125,25 @@ same as `.template(source, destination, data)`
 ### remote#directory
 
 same as `.template(source, destination)`
+
+### actions#installDependencies
+
+Runs `npm` and `bower` in the generated directory concurrently and prints a
+message to let the user know.
+
+Options:
+  - npm: bool, whether to run `npm install`, default: true
+  - bower: bool, whether to run `bower install`, defaulkt: true
+  - skipInstall: bool, whether to skip automatic installation and just print a
+                 message to the user how to do it, default: false
+
+Example:
+
+   this.installDependencies({
+      bower: true,
+      npm: true,
+      skipInstall: false
+   });
+
+Returns the generator instance.
 

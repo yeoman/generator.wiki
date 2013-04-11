@@ -167,6 +167,10 @@ It's used to `hookFor` another generator from within your generators.
 
 Returns the generator instance.
 
+### optsToArgs
+
+Convert an object to an array of CLI arguments
+
 ### bower#install
 
 Receives a list of `paths`, and an Hash of `options` to install through bower
@@ -177,14 +181,14 @@ Receives a list of `paths`, and an Hash of `options` to install through bower
 
 Returns the generator instance.
 
-**The log API is a bit different, and accesible through the `this.log` property. Intead of the usual mixin**
+**The log API is a bit different, and accesible through the  property. Intead of the usual mixin**
 ### formatter
 
 borrowed to https://github.com/mikeal/logref/blob/master/main.js#L6-15
 
 ### log
 
-`this.log` is a [logref](https://github.com/mikeal/logref)
+this.log is a [logref](https://github.com/mikeal/logref)
 compatible logger, with a bit of enhanced API.
 
 It also have EventEmitter like ability, so you can call on / emit
@@ -286,8 +290,8 @@ Make some of the file API aware of our source / destination root paths.
 copy, template (only when could be applied/required by legacy code),
 write and alike consider:
 
-- the source path to be relative to generator's `templates/` directory.
-- the destination path to be relative to application Gruntfile's directory
+- source      - the source path to be relative to generator's `templates/` directory.
+- destination - the destination path to be relative to application Gruntfile's directory
 (most likely cwd)
 
 ### actions#read
@@ -357,7 +361,6 @@ Copies recursively the files from source directory to root directory.
 
 - source       - Filepath of the directory to read from (relative to sourceRoot)
 - destination  - Filepath to copy to (relative to destinationRoot)
-
 Returns the generator instance
 
 ### actions#remote
@@ -385,6 +388,27 @@ same as `.template(source, destination, data)`
 ### remote#directory
 
 same as `.template(source, destination)`
+
+### actions#installDependencies
+
+Runs `npm` and `bower` in the generated directory concurrently and prints a
+message to let the user know.
+
+Options:
+  - npm: bool, whether to run `npm install`, default: true
+  - bower: bool, whether to run `bower install`, defaulkt: true
+  - skipInstall: bool, whether to skip automatic installation and just print a
+                 message to the user how to do it, default: false
+
+Example:
+
+   this.installDependencies({
+      bower: true,
+      npm: true,
+      skipInstall: false
+   });
+
+Returns the generator instance.
 
 ### file#expand
 
@@ -487,6 +511,7 @@ Generate a usemin-handler block.
 - optimizedPath  - the final file to build
 - filesBlock     - a string containing populated script/style tags ready to be
                     injected into a usemin block.
+- searchPath     - an alternate search path to look in for files
 
 Returns the new block.
 
@@ -495,6 +520,8 @@ Returns the new block.
 Append files, specifying the optimized path and generating the necessary
 usemin blocks to be used for the build process.
 
+- htmlOrOptions  - string to append the files to or an object of this and
+                    the remaining options
 - fileType       - js (appends to the end of 'body'), css (appends to the
                     end of 'head')
 - optimizedPath  - the final file to build
@@ -503,6 +530,7 @@ usemin blocks to be used for the build process.
                     them and the right usemin blocks generated.
 - attrs          - A Hash of html attributes to generate along the generated
                     script / link tags
+- searchPath     - an alternate path to look in for files
 
 Returns updated content.
 

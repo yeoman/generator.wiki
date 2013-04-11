@@ -4,7 +4,7 @@ borrowed to https://github.com/mikeal/logref/blob/master/main.js#L6-15
 
 ### log
 
-`this.log` is a [logref](https://github.com/mikeal/logref)
+this.log is a [logref](https://github.com/mikeal/logref)
 compatible logger, with a bit of enhanced API.
 
 It also have EventEmitter like ability, so you can call on / emit

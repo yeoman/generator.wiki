@@ -21,31 +21,47 @@ Example
 
 Returns a function suitable to use with mocha hooks.
 
+### helpers#assertFiles
+
+Check all files present in the array are existing.
+If the item is an array first item is the file path, 2nd a regexp
+to check file content with
+
+helpers.assertFiles(['foo.js', 'bar.js', ['baz.js', /function baz/]]);
+
+
+### helpers#testDirectory
+
+Clean-up the test directory and ce into it.
+Call given callback when you're there.
+
+
 ### helpers#mockPrompt
 
-Temporary mocking prompt
+Will answer to the questions for the furnished generator
 
-### helpers#runGenerator
+Example:
+  mockPrompt(angular, {'bootstrap': 'Y', 'compassBoostrap': 'Y'});
 
-Used to run a given generator from provided `args`, with the given set of
-`options, calling back the `done` handler on completion.
 
-- args   - String of remaining arguments, or Array of arguments (equivalent
-            of grunt.cli.tasks)
-- opts   - Optional set of options (equivalent of grunt.cli.options)
-- done   - Function triggered on completion
+### helpers#createDummyGenerator
 
-  Example:
 
-      helpers.runGenerator('angular:app appname', done);
+Create a simple, dummy generator
 
-      helpers.runGenerator('angular:controller MyController', {
-        views: true
-      }, done);
 
-Return the generator instance, when resolved.
+### helpers#createGenerator
 
-### opts#force
+Create a generator, using the given dependencies and controller arguments
+Dependecies can be path (autodiscovery) or an array [<generator>, <name>]
 
-always "force" to avoid the file collision menu.
+Example:
+  var deps = ['../../app',
+              '../../common',
+              '../../controller',
+              '../../main',
+              [createDummyGenerator(), 'testacular:app']
+             ];
+var angular = createGenerator('angular:app', deps);
+
 

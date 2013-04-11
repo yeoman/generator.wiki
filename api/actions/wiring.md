@@ -38,6 +38,7 @@ Generate a usemin-handler block.
 - optimizedPath  - the final file to build
 - filesBlock     - a string containing populated script/style tags ready to be
                     injected into a usemin block.
+- searchPath     - an alternate search path to look in for files
 
 Returns the new block.
 
@@ -46,6 +47,8 @@ Returns the new block.
 Append files, specifying the optimized path and generating the necessary
 usemin blocks to be used for the build process.
 
+- htmlOrOptions  - string to append the files to or an object of this and
+                    the remaining options
 - fileType       - js (appends to the end of 'body'), css (appends to the
                     end of 'head')
 - optimizedPath  - the final file to build
@@ -54,6 +57,7 @@ usemin blocks to be used for the build process.
                     them and the right usemin blocks generated.
 - attrs          - A Hash of html attributes to generate along the generated
                     script / link tags
+- searchPath     - an alternate path to look in for files
 
 Returns updated content.
 
