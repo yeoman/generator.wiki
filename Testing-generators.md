@@ -1,7 +1,7 @@
-Yeoman currently pulls in a specific, stable SHA of the generators repo
+Yo currently pulls in a specific, stable SHA of the generators repo
 which is used during installation.If you wish to update your local clone
-of Yeoman to use a more recent SHA of whats in master on the Generators
-repo, this can be done in the main yeoman/cli/package.json file under
+of Yo to use a more recent SHA of whats in master on the Generators
+repo, this can be done in the main package.json file under
 the dependencies section.
 
 If you wish to develop on the generators code base, and debug locally, a
@@ -43,10 +43,10 @@ common way to do so is to rely on [`npm link`](https://npmjs.org/doc/link.html)
     $ mkdir ~/test/yeoman
     $ cd ~/test/yeoman
     $ mkdir webapp && cd webapp
-    $ yeoman init -h
+    $ yo --help
     # should list both webapp and mocha namespace
 
-    $ yeoman init webapp
+    $ yo webapp
     # should behave as expected
 
 You now have your system setup for testing and debugging locally. Note
