@@ -23,9 +23,9 @@ from position.
 
 Examples
 
-    yeoman generate NAME
+    yo generate NAME
     # Instead of:
-    yeoman generate --name NAME
+    yo generate --name NAME
 
 Besides, arguments are used inside your code as a property (this.argument),
 while options are all kept in a hash (this.options).
