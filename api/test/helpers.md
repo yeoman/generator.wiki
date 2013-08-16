@@ -32,7 +32,7 @@ helpers.assertFiles(['foo.js', 'bar.js', ['baz.js', /function baz/]]);
 
 ### helpers#testDirectory
 
-Clean-up the test directory and ce into it.
+Clean-up the test directory and cd into it.
 Call given callback when you're there.
 
 
