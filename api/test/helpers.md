@@ -21,6 +21,14 @@ Example
 
 Returns a function suitable to use with mocha hooks.
 
+### helpers#assertFile
+
+Check if a file is present, and optionally determine if a regular expression matches the
+the content.
+
+```js
+helpers.assertFile('package.json', /version/);
+```
 ### helpers#assertFiles
 
 Check all files present in the array are existing.
@@ -63,5 +71,4 @@ Example:
               [createDummyGenerator(), 'testacular:app']
              ];
 var angular = createGenerator('angular:app', deps);
-
 
