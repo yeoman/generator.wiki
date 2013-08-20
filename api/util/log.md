@@ -49,8 +49,8 @@ Example
     this.log
       .write()
       .info('Doing something')
-      .force('Forcing filepath %s, 'some path')
-      .conflict('on %s' 'model.js')
+      .force('Forcing filepath %s', 'some path')
+      .conflict('on %s', 'model.js')
       .write()
       .ok('This is ok');
 
