@@ -51,7 +51,7 @@ Writes a chunk of data to a given `filepath`, checking for collision prior
 to the file write.
 
 - filepath - Path to write to
-- conent   - File content to write
+- content   - File content to write
 
 Returns the generator instance
 
