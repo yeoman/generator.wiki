@@ -396,7 +396,7 @@ message to let the user know.
 
 Options:
   - npm: bool, whether to run `npm install`, default: true
-  - bower: bool, whether to run `bower install`, defaulkt: true
+  - bower: bool, whether to run `bower install`, default: true
   - skipInstall: bool, whether to skip automatic installation and just print a
                  message to the user how to do it, default: false
 
