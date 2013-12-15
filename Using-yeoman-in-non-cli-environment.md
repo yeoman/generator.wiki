@@ -1,5 +1,6 @@
 In generator v0.15 a new abstraction layer has been introduced to allow IDE, code editor and the like to easily integrate yeoman: the `Adapter`.
-It's the object responsible for handling all the interaction with the user so, if you want to provide a different interaction model to yeoman, you have to write your own `Adapter`.
+
+It's the object responsible for handling all the interaction with the user, if you want to provide a different interaction model from the classical command line, you have to write your own `Adapter`.
 
 ## Methods
 
