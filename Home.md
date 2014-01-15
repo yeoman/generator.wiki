@@ -1,6 +1,6 @@
 ### Docs
 
-- [API](https://github.com/yeoman/generator/tree/master/doc)
+- [API](http://yeoman.github.io/generator/)
 
 - [[Testing generators]]
 
