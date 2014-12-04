@@ -2,5 +2,4 @@
 
 - [API](http://yeoman.github.io/generator/)
 
-- [[Testing generators]]
-
+- [Authoring](yeoman.io/authoring/)
